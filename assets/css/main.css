@@ -707,6 +707,11 @@ button:disabled {
   margin-bottom: 12px;
 }
 
+.work-desc strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
 .work-stack {
   font-family: var(--font-mono);
   font-size: 12px;
