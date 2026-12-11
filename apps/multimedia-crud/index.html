@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Database &amp; Upload Multimedia | Portofolio Multimedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --ink: #1f1b16;
+      --ink-2: #564e44;
+      --muted: #635b50;
+      --border: rgba(31, 27, 22, 0.14);
+      --border-strong: #857b6e;
+      --accent: #b54024;
+      --accent-hover: #96341c;
+      --ok: #166534;
+      --ok-bg: #e7f4ec;
+      --err: #b91c1c;
+      --err-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Instrument Sans", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100dvh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back-link { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    .back-link:hover { background: var(--raised); }
+    .meta-tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 16px 56px; }
+    h1 { font-family: "Newsreader", Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 500; line-height: 1.18; margin-bottom: 8px; }
+    .lead { color: var(--ink-2); font-size: 15px; margin-bottom: 14px; max-width: 66ch; }
+    .mode-note { font-size: 13px; color: var(--ink-2); background: var(--raised); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 1px solid var(--border-strong); color: var(--ink-2); padding: 8px 14px; min-height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .hidden { display: none; }
+    .layout-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    @media (min-width: 780px) {
+      .layout-two { grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
+    }
+    h2 { font-family: "Newsreader", Georgia, serif; font-size: 20px; font-weight: 500; margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    input[type="text"], textarea, input[type="file"] { width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; color: var(--ink); margin-bottom: 14px; }
+    textarea { min-height: 82px; resize: vertical; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .primary-btn { background: var(--accent); color: #ffffff; border: 0; border-radius: 8px; padding: 10px 18px; min-height: 44px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .primary-btn:hover { background: var(--accent-hover); }
+    .secondary-btn { background: var(--raised); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 8px; padding: 10px 14px; min-height: 44px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .danger-btn { background: transparent; color: var(--err); border: 1px solid var(--err); border-radius: 8px; padding: 8px 12px; min-height: 40px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .danger-btn:hover { background: var(--err-bg); }
+    .feedback { margin-bottom: 16px; padding: 10px 14px; border-radius: 8px; font-size: 14px; border: 1px solid var(--border); }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .feedback.err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .item-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .item-card h3 { font-family: "Newsreader", Georgia, serif; font-size: 19px; font-weight: 500; margin-bottom: 6px; }
+    .item-meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .media-preview { margin: 12px 0; }
+    .media-preview img, .media-preview video { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .empty-box { padding: 32px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: 10px; font-size: 14px; }
+    .code-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .code-tab { background: var(--raised); border: 1px solid var(--border); color: var(--ink); padding: 6px 10px; min-height: 36px; border-radius: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12px; cursor: pointer; }
+    .code-tab.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    pre { background: #1f1b16; color: #f7f4ee; padding: 16px; border-radius: 10px; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Kembali ke Portofolio</a>
+    <span class="meta-tag">Tugas 11 · PHP MySQLi Full CRUD Multimedia</span>
+  </header>
+
+  <main>
+    <h1>CRUD Database &amp; Upload File Multimedia</h1>
+    <p class="lead">Siklus lengkap Create, Read, Update, dan Delete file multimedia (gambar, video MP4/WebM, audio MP3/WAV, serta dokumen unduhan) berdasarkan 8 file praktikum pertemuan 11.</p>
+    <div class="mode-note">
+      <strong>Mode Demo Browser (IndexedDB):</strong> Seluruh operasi tambah, edit judul/deskripsi, ganti file, dan hapus dapat dicoba langsung di browser tanpa server MySQL. Kode lengkap 8 file PHP dan SQL (<code>multimedia_db</code>) tersedia di tab <strong>Kode Asli PHP &amp; SQL</strong>.
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Mode tampilan">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="live">Demo CRUD Interaktif</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="source">Kode Asli PHP &amp; SQL (8 File)</button>
+    </div>
+
+    <section id="tab-live" class="panel" role="tabpanel">
+      <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+      <div class="layout-two">
+        <div>
+          <h2 id="form-heading">Upload file baru</h2>
+          <form id="crud-form">
+            <input type="hidden" id="edit-id" value="">
+            <label for="title">Judul</label>
+            <input type="text" id="title" placeholder="Contoh: Poster Pameran atau Demo Audio" required>
+
+            <label for="description">Deskripsi</label>
+            <textarea id="description" placeholder="Keterangan singkat file multimedia..."></textarea>
+
+            <label for="file" id="file-label">Pilih file (wajib untuk upload baru)</label>
+            <input type="file" id="file">
+
+            <div class="btn-row">
+              <button type="submit" id="submit-btn" class="primary-btn">Upload</button>
+              <button type="button" id="cancel-edit-btn" class="secondary-btn hidden">Batal edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <h2>Daftar file multimedia</h2>
+          <div id="list-container">
+            <div class="empty-box">Memuat data dari penyimpanan lokal...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-source" class="panel hidden" role="tabpanel">
+      <div class="code-tabs" id="code-tabs"></div>
+      <pre><code id="code-view"></code></pre>
+    </section>
+  </main>
+
+  <script>
+    const ORIGINAL_SOURCES = {
+      "Kode Database.txt": `CREATE DATABASE multimedia_db;\nUSE multimedia_db;\n\nCREATE TABLE multimedia (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    title VARCHAR(255) NOT NULL,\n    description TEXT,\n    file_path VARCHAR(500) NOT NULL,\n    file_type VARCHAR(50),\n    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);`,
+      "db.php": `<?php\n$host = "localhost";\n$user = "root";\n$pass = "";\n$db   = "multimedia_db";\n\n$conn = new mysqli($host, $user, $pass, $db);\nif ($conn->connect_error) {\n    die("Koneksi gagal: " . $conn->connect_error);\n}\n?>`,
+      "upload_process.php": `<?php\ninclude 'db.php';\n$title = $_POST['title'];\n$description = $_POST['description'];\n$targetDir = "uploads/";\nif (!is_dir($targetDir)) mkdir($targetDir, 0777, true);\n\n$fileName = basename($_FILES["file"]["name"]);\n$targetFilePath = $targetDir . time() . "_" . $fileName;\n$fileType = strtolower(pathinfo($targetFilePath, PATHINFO_EXTENSION));\n\nif (move_uploaded_file($_FILES["file"]["tmp_name"], $targetFilePath)) {\n    $sql = "INSERT INTO multimedia (title, description, file_path, file_type)\n            VALUES ('$title', '$description', '$targetFilePath', '$fileType')";\n    $conn->query($sql);\n}\n?>`,
+      "edit_process.php": `<?php\ninclude 'db.php';\n$id = $_POST['id'];\n$title = $_POST['title'];\n$description = $_POST['description'];\n$data = $conn->query("SELECT * FROM multimedia WHERE id=$id")->fetch_assoc();\n$oldFile = $data['file_path'];\n\nif (!empty($_FILES["file"]["name"])) {\n    $targetFilePath = "uploads/" . time() . "_" . basename($_FILES["file"]["name"]);\n    $fileType = strtolower(pathinfo($targetFilePath, PATHINFO_EXTENSION));\n    if (move_uploaded_file($_FILES["file"]["tmp_name"], $targetFilePath)) {\n        if (file_exists($oldFile)) unlink($oldFile);\n        $sql = "UPDATE multimedia SET title='$title', description='$description', file_path='$targetFilePath', file_type='$fileType' WHERE id=$id";\n    }\n} else {\n    $sql = "UPDATE multimedia SET title='$title', description='$description' WHERE id=$id";\n}\n$conn->query($sql);\n?>`,
+      "delete.php": `<?php\ninclude 'db.php';\n$id = $_GET['id'];\n$data = $conn->query("SELECT * FROM multimedia WHERE id=$id")->fetch_assoc();\n$file = $data['file_path'];\nif ($file && file_exists($file)) {\n    unlink($file); // hapus file fisik\n}\n$conn->query("DELETE FROM multimedia WHERE id=$id");\n?>`
+    };
+
+    const codeTabsEl = document.getElementById("code-tabs");
+    const codeViewEl = document.getElementById("code-view");
+    Object.keys(ORIGINAL_SOURCES).forEach((name, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "code-tab" + (idx === 0 ? " active" : "");
+      b.textContent = name;
+      b.addEventListener("click", () => {
+        codeTabsEl.querySelectorAll(".code-tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        codeViewEl.textContent = ORIGINAL_SOURCES[name];
+      });
+      codeTabsEl.appendChild(b);
+    });
+    codeViewEl.textContent = ORIGINAL_SOURCES["Kode Database.txt"];
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        const isLive = btn.dataset.tab === "live";
+        document.getElementById("tab-live").classList.toggle("hidden", !isLive);
+        document.getElementById("tab-source").classList.toggle("hidden", isLive);
+      });
+    });
+
+    const DB_NAME = "uas_multimedia_crud_v1";
+    const STORE = "multimedia";
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE)) {
+            db.createObjectStore(STORE, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbAll() {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const req = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
+        req.onsuccess = () => res(req.result.reverse());
+        req.onerror = () => rej(req.error);
+      });
+    }
+
+    async function dbPut(item) {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(item);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+
+    async function dbGet(id) {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const req = db.transaction(STORE, "readonly").objectStore(STORE).get(id);
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+    }
+
+    async function dbDelete(id) {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).delete(id);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+
+    const feedback = document.getElementById("feedback");
+    const listContainer = document.getElementById("list-container");
+    const formHeading = document.getElementById("form-heading");
+    const editIdInput = document.getElementById("edit-id");
+    const titleInput = document.getElementById("title");
+    const descInput = document.getElementById("description");
+    const fileInput = document.getElementById("file");
+    const fileLabel = document.getElementById("file-label");
+    const submitBtn = document.getElementById("submit-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+
+    function showFeedback(text, isErr) {
+      feedback.className = "feedback " + (isErr ? "err" : "ok");
+      feedback.textContent = text;
+    }
+
+    function resetForm() {
+      editIdInput.value = "";
+      titleInput.value = "";
+      descInput.value = "";
+      fileInput.value = "";
+      formHeading.textContent = "Upload file baru";
+      fileLabel.textContent = "Pilih file (wajib untuk upload baru)";
+      submitBtn.textContent = "Upload";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    async function renderItems() {
+      const rows = await dbAll();
+      if (!rows.length) {
+        listContainer.innerHTML = '<div class="empty-box">Belum ada file multimedia di tabel lokal. Tambahkan file pertama lewat formulir di sebelah kiri.</div>';
+        return;
+      }
+      listContainer.innerHTML = "";
+      rows.forEach((row) => {
+        const card = document.createElement("article");
+        card.className = "item-card";
+        const url = URL.createObjectURL(row.blob);
+        const ext = (row.file_type || "").toLowerCase();
+        let mediaHtml = "";
+        if (["jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
+          mediaHtml = `<img src="${url}" alt="${row.title.replace(/"/g, "&quot;")}" width="280" height="180">`;
+        } else if (["mp4", "webm"].includes(ext)) {
+          mediaHtml = `<video width="340" controls src="${url}"></video>`;
+        } else if (["mp3", "wav", "ogg"].includes(ext)) {
+          mediaHtml = `<audio controls style="width:100%;" src="${url}"></audio>`;
+        } else {
+          mediaHtml = `<a href="${url}" download="${row.file_name}" class="secondary-btn" style="text-decoration:none;display:inline-flex;align-items:center;">Unduh file (${row.file_name})</a>`;
+        }
+
+        card.innerHTML = `
+          <h3>${row.title.replace(/</g, "&lt;")}</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin-bottom:6px;">${(row.description || "Tanpa deskripsi").replace(/</g, "&lt;")}</p>
+          <div class="item-meta">Tipe: ${ext.toUpperCase() || "FILE"} · Upload: ${row.uploaded_at}</div>
+          <div class="media-preview">${mediaHtml}</div>
+          <div class="btn-row">
+            <button type="button" class="secondary-btn edit-btn">Edit</button>
+            <button type="button" class="danger-btn del-btn">Delete</button>
+          </div>
+        `;
+
+        card.querySelector(".edit-btn").addEventListener("click", () => {
+          editIdInput.value = String(row.id);
+          titleInput.value = row.title;
+          descInput.value = row.description;
+          fileInput.value = "";
+          formHeading.textContent = "Edit data #" + row.id;
+          fileLabel.textContent = "Ganti file (opsional, biarkan kosong untuk file lama)";
+          submitBtn.textContent = "Simpan perubahan";
+          cancelEditBtn.classList.remove("hidden");
+          titleInput.focus();
+        });
+
+        card.querySelector(".del-btn").addEventListener("click", async () => {
+          if (!confirm("Yakin ingin menghapus file ini?")) return;
+          await dbDelete(row.id);
+          if (editIdInput.value === String(row.id)) resetForm();
+          showFeedback("File berhasil dihapus.", false);
+          renderItems();
+        });
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById("crud-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const description = descInput.value.trim();
+      const file = fileInput.files[0];
+      const editId = editIdInput.value ? Number(editIdInput.value) : null;
+
+      if (!title) return;
+
+      if (editId) {
+        const existing = await dbGet(editId);
+        if (!existing) return;
+        const updated = { ...existing, title, description };
+        if (file) {
+          updated.blob = file;
+          updated.file_name = Date.now() + "_" + file.name;
+          updated.file_type = (file.name.split(".").pop() || "bin").toLowerCase();
+        }
+        await dbPut(updated);
+        showFeedback("Data berhasil diupdate.", false);
+        resetForm();
+        renderItems();
+      } else {
+        if (!file) {
+          showFeedback("Pilih file terlebih dahulu untuk upload baru.", true);
+          return;
+        }
+        const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+        await dbPut({
+          title,
+          description,
+          file_name: Date.now() + "_" + file.name,
+          file_type: ext,
+          uploaded_at: new Date().toLocaleString("id-ID"),
+          blob: file
+        });
+        showFeedback("File berhasil diupload ke daftar multimedia.", false);
+        resetForm();
+        renderItems();
+      }
+    });
+
+    renderItems();
+  </script>
+</body>
+</html>

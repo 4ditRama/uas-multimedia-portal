@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random AI Quiz | Portofolio Multimedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --ink: #1f1b16;
+      --ink-2: #564e44;
+      --muted: #635b50;
+      --border: rgba(31, 27, 22, 0.14);
+      --border-strong: #857b6e;
+      --accent: #b54024;
+      --accent-hover: #96341c;
+      --ok: #166534;
+      --ok-bg: #e7f4ec;
+      --err: #b91c1c;
+      --err-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .back-link:hover { background: var(--raised); border-color: var(--ink); }
+    .meta-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .quiz-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(24px, 4vw, 30px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .score-chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: var(--raised);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .status-note {
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none; }
+    .loading-state {
+      text-align: center;
+      padding: 40px 12px;
+      color: var(--ink-2);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-text {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(20px, 3vw, 24px);
+      font-weight: 400;
+      line-height: 1.35;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+    .answers {
+      display: grid;
+      gap: 10px;
+    }
+    .answer-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      min-height: 48px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .answer-btn:hover:not(:disabled) {
+      background: var(--raised);
+      border-color: var(--ink);
+    }
+    .answer-btn:disabled { cursor: not-allowed; }
+    .answer-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .answer-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+    .feedback-line {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .result-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+    .result-score {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 36px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin: 12px 0 8px;
+    }
+    .primary-btn {
+      margin-top: 16px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .primary-btn:hover { background: var(--accent-hover); }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (max-width: 520px) {
+      .quiz-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Kembali ke Portofolio
+    </a>
+    <span class="meta-tag">Tugas 03 · Fetch API &amp; Open Trivia DB</span>
+  </header>
+
+  <main>
+    <section class="quiz-box" aria-labelledby="quiz-title">
+      <div class="quiz-head">
+        <h1 id="quiz-title">Random AI Quiz</h1>
+        <div id="score-board" class="score-chip hidden" aria-live="polite">Skor: <span id="score">0</span></div>
+      </div>
+
+      <div id="source-note" class="status-note hidden" role="status"></div>
+
+      <div id="loading-screen" class="loading-state" role="status" aria-live="polite">
+        <p>Mengambil 10 soal acak dari Open Trivia DB...</p>
+      </div>
+
+      <div id="quiz-screen" class="hidden">
+        <div class="q-meta">
+          <span id="question-category">Kategori</span>
+          <span>Soal <span id="current-question-num">1</span> / <span id="total-question-num">10</span></span>
+        </div>
+        <h2 id="question-text" class="q-text"></h2>
+        <div id="answer-buttons" class="answers"></div>
+        <p id="feedback-line" class="feedback-line" aria-live="polite"></p>
+      </div>
+
+      <div id="result-screen" class="result-box hidden">
+        <h2>Sesi kuis selesai</h2>
+        <div id="final-score" class="result-score">0 / 10</div>
+        <p id="result-summary" style="color: var(--ink-2); font-size: 14px;"></p>
+        <button type="button" id="restart-btn" class="primary-btn">Muat paket soal baru</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FALLBACK_BANK = [
+      { category: "Ilmu Komputer", question: "Apa kepanjangan dari HTTP pada protokol web?", correct_answer: "HyperText Transfer Protocol", incorrect_answers: ["High Transfer Text Protocol", "Hyperlink Terminal Transport Protocol", "Host Transfer Tool Protocol"] },
+      { category: "Jaringan", question: "Port standar yang digunakan untuk lalu lintas HTTPS terenkripsi adalah?", correct_answer: "443", incorrect_answers: ["80", "21", "3306"] },
+      { category: "Multimedia Web", question: "API bawaan browser yang dipakai untuk memproses sinyal audio dan equalizer 10-band adalah?", correct_answer: "Web Audio API", incorrect_answers: ["WebRTC DataChannel", "WebMIDI Storage API", "WebGL Audio Context"] },
+      { category: "Kecerdasan Buatan", question: "Algoritma pencarian pohon keputusan yang digunakan pada mesin catur dengan pemangkasan cabang adalah?", correct_answer: "Negamax dengan Alpha-Beta Pruning", incorrect_answers: ["Bubble Sort", "Dijkstra Shortest Path", "K-Means Clustering"] },
+      { category: "Grafis Web", question: "Metode browser yang ideal untuk menjalankan game loop Canvas 2D secara sinkron dengan refresh rate layar adalah?", correct_answer: "requestAnimationFrame", incorrect_answers: ["setTimeout berulang", "window.scrollTo", "document.write"] },
+      { category: "Basis Data", question: "Perintah SQL untuk menambahkan baris data baru ke dalam tabel multimedia adalah?", correct_answer: "INSERT INTO", incorrect_answers: ["UPDATE SET", "ALTER TABLE", "SELECT DISTINCT"] },
+      { category: "Computer Vision", question: "Model klasifikasi citra ringan yang dijalankan langsung di browser melalui TensorFlow.js pada praktikum ini adalah?", correct_answer: "MobileNet", incorrect_answers: ["MySQLi", "Apache ModSSL", "BiquadFilter"] },
+      { category: "Pemrograman Web", question: "Format encoding yang dipakai untuk menyematkan data biner MP3 langsung ke atribut src audio HTML5 adalah?", correct_answer: "Base64 Data URI", incorrect_answers: ["CSV Delimited", "XML Schema", "JSON Patch"] },
+      { category: "Algoritma Game", question: "Teknik pengacakan bidak pada Tetris modern agar setiap 7 bentuk Tetromino muncul merata disebut?", correct_answer: "Sistem 7-Bag (Fisher-Yates)", incorrect_answers: ["Linear Probing", "Binary Search Tree", "Round Robin DNS"] },
+      { category: "Keamanan Web", question: "Fungsi PHP yang umum dipakai mencegah eksekusi tag HTML berbahaya saat menampilkan teks dari database adalah?", correct_answer: "htmlspecialchars()", incorrect_answers: ["move_uploaded_file()", "array_rand()", "unlink()"] }
+    ];
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const scoreBoard = document.getElementById("score-board");
+    const sourceNote = document.getElementById("source-note");
+    const questionText = document.getElementById("question-text");
+    const answerButtons = document.getElementById("answer-buttons");
+    const currentQuestionNum = document.getElementById("current-question-num");
+    const totalQuestionNum = document.getElementById("total-question-num");
+    const scoreDisplay = document.getElementById("score");
+    const finalScore = document.getElementById("final-score");
+    const resultSummary = document.getElementById("result-summary");
+    const questionCategory = document.getElementById("question-category");
+    const feedbackLine = document.getElementById("feedback-line");
+    const restartBtn = document.getElementById("restart-btn");
+
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let isAnswered = false;
+
+    function decodeHTML(html) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = html;
+      return txt.value;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    async function fetchQuestions() {
+      loadingScreen.classList.remove("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      scoreBoard.classList.add("hidden");
+      sourceNote.classList.add("hidden");
+      feedbackLine.textContent = "";
+
+      currentQuestionIndex = 0;
+      score = 0;
+      scoreDisplay.textContent = score;
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const response = await fetch("https://opentdb.com/api.php?amount=10&type=multiple", { signal: controller.signal });
+        clearTimeout(timer);
+        const data = await response.json();
+
+        if (data.results && data.results.length > 0) {
+          questions = data.results;
+        } else {
+          throw new Error("OpenTDB rate-limited");
+        }
+      } catch (error) {
+        questions = shuffle(FALLBACK_BANK);
+        sourceNote.textContent = "API Open Trivia DB sedang sibuk atau offline. Sesi ini memakai bank soal cadangan lokal (materi Jaringan Cerdas Multimedia).";
+        sourceNote.classList.remove("hidden");
+      }
+
+      totalQuestionNum.textContent = questions.length;
+      loadingScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      scoreBoard.classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      isAnswered = false;
+      feedbackLine.textContent = "";
+      answerButtons.innerHTML = "";
+
+      const q = questions[currentQuestionIndex];
+      currentQuestionNum.textContent = currentQuestionIndex + 1;
+      questionCategory.textContent = decodeHTML(q.category);
+      questionText.textContent = decodeHTML(q.question);
+
+      const options = shuffle([...q.incorrect_answers, q.correct_answer]);
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer-btn";
+        btn.textContent = decodeHTML(opt);
+        btn.addEventListener("click", () => selectAnswer(btn, opt === q.correct_answer, decodeHTML(q.correct_answer)));
+        answerButtons.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedBtn, isCorrect, correctText) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      if (isCorrect) {
+        score++;
+        scoreDisplay.textContent = score;
+        selectedBtn.classList.add("correct");
+        feedbackLine.style.color = "var(--ok)";
+        feedbackLine.textContent = "Benar. Melanjutkan ke soal berikutnya.";
+      } else {
+        selectedBtn.classList.add("wrong");
+        feedbackLine.style.color = "var(--err)";
+        feedbackLine.textContent = "Belum tepat. Jawaban benar: " + correctText;
+      }
+
+      Array.from(answerButtons.children).forEach((btn) => {
+        btn.disabled = true;
+        if (btn.textContent === correctText) {
+          btn.classList.add("correct");
+        }
+      });
+
+      setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showResult();
+        }
+      }, 1100);
+    }
+
+    function showResult() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      finalScore.textContent = score + " / " + questions.length;
+      resultSummary.textContent = score >= 7
+        ? "Hasil sangat baik untuk sesi ini."
+        : "Coba lagi untuk menguji paket pertanyaan berikutnya.";
+    }
+
+    restartBtn.addEventListener("click", fetchQuestions);
+    fetchQuestions();
+  </script>
+</body>
+</html>

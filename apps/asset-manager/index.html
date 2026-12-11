@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Aset Multimedia (PDO) | Portofolio Multimedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --ink: #1f1b16;
+      --ink-2: #564e44;
+      --muted: #635b50;
+      --border: rgba(31, 27, 22, 0.14);
+      --border-strong: #857b6e;
+      --accent: #b54024;
+      --accent-hover: #96341c;
+      --ok: #166534;
+      --ok-bg: #e7f4ec;
+      --err: #b91c1c;
+      --err-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Instrument Sans", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100dvh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back-link { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    .back-link:hover { background: var(--raised); }
+    .meta-tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+    main { max-width: 880px; margin: 0 auto; padding: 32px 16px 56px; }
+    h1 { font-family: "Newsreader", Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 500; line-height: 1.18; margin-bottom: 8px; }
+    .lead { color: var(--ink-2); font-size: 15px; margin-bottom: 14px; max-width: 66ch; }
+    .mode-note { font-size: 13px; color: var(--ink-2); background: var(--raised); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 1px solid var(--border-strong); color: var(--ink-2); padding: 8px 14px; min-height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .hidden { display: none; }
+    label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; color: var(--ink); margin-bottom: 14px; }
+    .primary-btn { background: var(--accent); color: #ffffff; border: 0; border-radius: 8px; padding: 10px 18px; min-height: 44px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .primary-btn:hover { background: var(--accent-hover); }
+    .feedback { margin: 14px 0; padding: 10px 14px; border-radius: 8px; font-size: 14px; border: 1px solid var(--border); }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .feedback.err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .table-wrap { margin-top: 24px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; background: #ffffff; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--raised); font-weight: 600; font-size: 13px; color: var(--ink); }
+    .thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .del-btn { background: transparent; border: 1px solid var(--err); color: var(--err); padding: 6px 10px; min-height: 36px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .del-btn:hover { background: var(--err-bg); }
+    .empty-row { text-align: center; color: var(--muted); padding: 28px 16px; }
+    pre { background: #1f1b16; color: #f7f4ee; padding: 16px; border-radius: 10px; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Kembali ke Portofolio</a>
+    <span class="meta-tag">Tugas 01 · Validasi Aset Gambar/Audio &amp; PDO Storage</span>
+  </header>
+
+  <main>
+    <h1>Manajemen Aset Multimedia</h1>
+    <p class="lead">Sistem unggah aset gambar (JPG, PNG, GIF, WEBP) dan audio (MP3, WAV, OGG) dengan pembatasan ukuran maksimal 5 MB, penamaan unik, dan indeks tabel aset.</p>
+    <div class="mode-note">
+      <strong>Mode Demo Browser (IndexedDB):</strong> Karena hosting statis Vercel tidak menjalankan server MySQL lokal, penyimpanan aset pada demo ini memakai IndexedDB browser Anda dengan aturan validasi yang sama persis. Buka tab <strong>Kode Asli PHP PDO</strong> untuk memeriksa implementasi server XAMPP/MySQL.
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Mode tampilan">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="live">Demo Interaktif (IndexedDB)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="source">Kode Asli PHP PDO</button>
+    </div>
+
+    <section id="tab-live" class="panel" role="tabpanel">
+      <form id="asset-form">
+        <label for="title">Judul / nama aset</label>
+        <input type="text" id="title" name="title" placeholder="Contoh: Background Musik atau Sprite Karakter" required>
+
+        <label for="media_file">Pilih file gambar atau audio (maksimal 5 MB)</label>
+        <input type="file" id="media_file" name="media_file" accept=".jpg,.jpeg,.png,.gif,.webp,.mp3,.wav,.ogg" required>
+
+        <button type="submit" class="primary-btn">Upload aset</button>
+      </form>
+
+      <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Judul &amp; Nama Unik</th>
+              <th>Format</th>
+              <th>Ukuran</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="asset-tbody">
+            <tr><td colspan="5" class="empty-row">Memuat daftar aset dari penyimpanan lokal...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-source" class="panel hidden" role="tabpanel">
+      <p style="font-size: 14px; color: var(--ink-2); margin-bottom: 14px;">Cuplikan inti dari file praktikum asli <code>multimedia_2/index.php</code> (validasi ekstensi, batas 5 MB, <code>uniqid</code>, dan PDO Prepared Statement):</p>
+<pre><code>&lt;?php
+$allowedImage = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+$allowedAudio = ['mp3', 'wav', 'ogg'];
+$fileExt = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+if (in_array($fileExt, array_merge($allowedImage, $allowedAudio))) {
+    if ($fileSize &lt;= 5 * 1024 * 1024) {
+        $newFileName = uniqid('media_', true) . '.' . $fileExt;
+        $fileDestination = 'uploads/' . $newFileName;
+        if (move_uploaded_file($fileTmpName, $fileDestination)) {
+            $stmt = $pdo-&gt;prepare(
+                "INSERT INTO assets (title, file_name, file_type, file_size) VALUES (?, ?, ?, ?)"
+            );
+            $stmt-&gt;execute([$title, $newFileName, $fileExt, $fileSize]);
+        }
+    }
+}
+?&gt;</code></pre>
+    </section>
+  </main>
+
+  <script>
+    const ALLOWED_IMG = ["jpg", "jpeg", "png", "gif", "webp"];
+    const ALLOWED_AUD = ["mp3", "wav", "ogg"];
+    const MAX_BYTES = 5 * 1024 * 1024;
+    const DB_NAME = "uas_multimedia_assets_v1";
+    const STORE = "assets";
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        const isLive = btn.dataset.tab === "live";
+        document.getElementById("tab-live").classList.toggle("hidden", !isLive);
+        document.getElementById("tab-source").classList.toggle("hidden", isLive);
+      });
+    });
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE)) {
+            db.createObjectStore(STORE, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAllAssets() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, "readonly");
+        const req = tx.objectStore(STORE).getAll();
+        req.onsuccess = () => resolve(req.result.reverse());
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function addAsset(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).add(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function removeAsset(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    const feedback = document.getElementById("feedback");
+    const tbody = document.getElementById("asset-tbody");
+
+    function showFeedback(text, isErr) {
+      feedback.className = "feedback " + (isErr ? "err" : "ok");
+      feedback.textContent = text;
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    async function renderList() {
+      try {
+        const rows = await getAllAssets();
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada aset tersimpan. Unggah gambar atau audio menggunakan formulir di atas.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = "";
+        rows.forEach((item) => {
+          const tr = document.createElement("tr");
+          const url = URL.createObjectURL(item.blob);
+          const previewHtml = ALLOWED_IMG.includes(item.file_type)
+            ? `<img class="thumb" src="${url}" alt="${item.title}" width="64" height="64">`
+            : `<audio controls style="width:180px;height:32px;" src="${url}"></audio>`;
+
+          tr.innerHTML = `
+            <td>${previewHtml}</td>
+            <td><strong>${item.title.replace(/</g, "&lt;")}</strong><div class="mono">${item.file_name}</div></td>
+            <td><span class="mono">${item.file_type.toUpperCase()}</span></td>
+            <td><span class="mono">${formatSize(item.file_size)}</span></td>
+            <td><button type="button" class="del-btn" data-id="${item.id}">Hapus</button></td>
+          `;
+          tr.querySelector(".del-btn").addEventListener("click", async () => {
+            await removeAsset(item.id);
+            showFeedback("Aset dihapus dari penyimpanan lokal.", false);
+            renderList();
+          });
+          tbody.appendChild(tr);
+        });
+      } catch {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Gagal membaca IndexedDB di browser ini.</td></tr>';
+      }
+    }
+
+    document.getElementById("asset-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById("title");
+      const fileInput = document.getElementById("media_file");
+      const title = titleInput.value.trim();
+      const file = fileInput.files[0];
+      if (!title || !file) return;
+
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!ALLOWED_IMG.includes(ext) && !ALLOWED_AUD.includes(ext)) {
+        showFeedback("Format file tidak didukung. Gunakan Gambar (JPG/PNG/GIF/WEBP) atau Audio (MP3/WAV/OGG).", true);
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        showFeedback("Ukuran file melebihi batas 5 MB untuk optimasi jaringan.", true);
+        return;
+      }
+
+      const uniqueName = "media_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + ext;
+      await addAsset({
+        title,
+        file_name: uniqueName,
+        file_type: ext,
+        file_size: file.size,
+        upload_date: new Date().toLocaleString("id-ID"),
+        blob: file
+      });
+
+      showFeedback("Aset multimedia berhasil disimpan dengan nama unik " + uniqueName + ".", false);
+      titleInput.value = "";
+      fileInput.value = "";
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Adhitya Ramadhan | Portofolio Jaringan Cerdas Multimedia</title>
+  <meta name="description" content="Portofolio UAS Jaringan Cerdas Multimedia oleh Muhammad Adhitya Ramadhan (NIM 2390343073), Politeknik Negeri Media Kreatif. Menghimpun 11 tugas praktikum interaktif, desain UI timeline, dan analisis kode perkuliahan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body id="top">
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true">AR</span>
+        <span>M. Adhitya R.</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="#sorotan" class="nav-link">Sorotan</a>
+        <a href="#katalog" class="nav-link">Katalog tugas</a>
+        <a href="#desain-ui" class="nav-link">Desain UI</a>
+        <a href="#kesimpulan" class="nav-link">Kesimpulan</a>
+        <a href="https://github.com/4ditRama" target="_blank" rel="noopener noreferrer" class="nav-github">GitHub / 4ditRama</a>
+      </nav>
+
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-drawer">
+        <span>Menu</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="nav-drawer" class="nav-drawer" aria-label="Navigasi seluler">
+      <ul class="drawer-list">
+        <li><a href="#sorotan">Sorotan karya</a></li>
+        <li><a href="#katalog">Katalog 11 tugas</a></li>
+        <li><a href="#desain-ui">Pameran desain UI</a></li>
+        <li><a href="#kesimpulan">Kesimpulan &amp; bedah kode</a></li>
+        <li><a href="https://github.com/4ditRama" target="_blank" rel="noopener noreferrer">GitHub 4ditRama</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+    <!-- Hero: Asymmetric Split -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-identity">Muhammad Adhitya Ramadhan · NIM 2390343073</p>
+          <h1>Arsip karya Jaringan Cerdas Multimedia</h1>
+          <p class="hero-bio">
+            Mahasiswa Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Situs ini menghimpun 11 proyek praktikum interaktif dan 1 rancangan antarmuka selama Semester Ganjil 2026/2027, dari pengelolaan file server PHP hingga game kanvas dan kecerdasan buatan di sisi browser.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn-primary">Buka katalog tugas</a>
+            <a href="#kesimpulan" class="btn-secondary">Baca kesimpulan materi</a>
+          </div>
+
+          <div class="academic-meta">
+            <div>
+              <div class="meta-item-label">Program Studi &amp; Kampus</div>
+              <div class="meta-item-value">Teknologi Rekayasa Multimedia, Politeknik Negeri Media Kreatif</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Dosen Pengampu</div>
+              <div class="meta-item-value">Nur Rahmansyah S.Kom., M.Kom</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Periode Perkuliahan</div>
+              <div class="meta-item-value">Semester Ganjil 2026/2027</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Cakupan Arsip</div>
+              <div class="meta-item-value">11 aplikasi web dan 1 karya desain UI</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="index-panel" aria-label="Indeks cepat 12 karya">
+          <div class="index-panel-head">
+            <span class="index-panel-title">Indeks cepat arsip praktikum</span>
+            <span class="index-panel-count">01 sampai 12</span>
+          </div>
+          <ul class="index-rows">
+            <li><a class="index-row-link" href="apps/asset-manager/index.html"><span class="row-num">01</span><span class="row-title">Manajemen Aset Multimedia (PDO)</span><span class="row-kind">DB Demo</span></a></li>
+            <li><a class="index-row-link" href="apps/network-scanner/index.html"><span class="row-num">02</span><span class="row-title">Network Latency &amp; Server Scanner</span><span class="row-kind">API Live</span></a></li>
+            <li><a class="index-row-link" href="apps/quiz/index.html"><span class="row-num">03</span><span class="row-title">Random AI Interactive Quiz</span><span class="row-kind">Game</span></a></li>
+            <li><a class="index-row-link" href="apps/vision-ai/index.html"><span class="row-num">04</span><span class="row-title">Vision AI Multi-Target Game</span><span class="row-kind">Game AI</span></a></li>
+            <li><a class="index-row-link" href="apps/tts-voice/index.html"><span class="row-num">05</span><span class="row-title">AI Voice Flashcard &amp; TTS</span><span class="row-kind">API Live</span></a></li>
+            <li><a class="index-row-link" href="apps/catur/index.html"><span class="row-num">06</span><span class="row-title">Game Catur AI (Negamax)</span><span class="row-kind">Game AI</span></a></li>
+            <li><a class="index-row-link" href="apps/webamp/index.html"><span class="row-num">07</span><span class="row-title">WebAmp 10-Band Equalizer</span><span class="row-kind">Audio DSP</span></a></li>
+            <li><a class="index-row-link" href="apps/snake/index.html"><span class="row-num">08</span><span class="row-title">Snake Neon Arcade &amp; Synth</span><span class="row-kind">Game</span></a></li>
+            <li><a class="index-row-link" href="apps/tts-crossword/index.html"><span class="row-num">09</span><span class="row-title">Teka-Teki Silang 25x25 Generator</span><span class="row-kind">Game</span></a></li>
+            <li><a class="index-row-link" href="apps/tetris/index.html"><span class="row-num">10</span><span class="row-title">Tetris Klasik (7-Bag Engine)</span><span class="row-kind">Game</span></a></li>
+            <li><a class="index-row-link" href="#desain-ui"><span class="row-num">11</span><span class="row-title">UI Horizontal Timeline Sejarah AI</span><span class="row-kind">Desain UI</span></a></li>
+            <li><a class="index-row-link" href="apps/multimedia-crud/index.html"><span class="row-num">12</span><span class="row-title">CRUD Database Multimedia (MySQLi)</span><span class="row-kind">DB Demo</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Featured Spotlight (Asymmetric 2-Column) -->
+    <section id="sorotan" class="section-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">Bagian 01 · Sorotan interaktif</span>
+          <h2 class="section-title">Dua proyek game dengan arsitektur algoritma paling padat</h2>
+          <p class="section-desc">Keduanya berjalan murni di sisi klien tanpa pustaka eksternal, langsung bisa dimainkan melalui keyboard maupun layar sentuh.</p>
+        </div>
+
+        <div class="spotlight-grid">
+          <article class="spotlight-card">
+            <div>
+              <div class="spotlight-visual" aria-hidden="true">
+                <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="480" height="270" fill="#efe9df"/>
+                  <g transform="translate(150, 32)">
+                    <rect width="192" height="192" fill="#fdfbf7" stroke="#857b6e" stroke-width="1.5"/>
+                    <rect x="0" y="0" width="32" height="32" fill="#d8cec0"/><rect x="64" y="0" width="32" height="32" fill="#d8cec0"/><rect x="128" y="0" width="32" height="32" fill="#d8cec0"/>
+                    <rect x="32" y="32" width="32" height="32" fill="#d8cec0"/><rect x="96" y="32" width="32" height="32" fill="#d8cec0"/><rect x="160" y="32" width="32" height="32" fill="#d8cec0"/>
+                    <rect x="0" y="64" width="32" height="32" fill="#d8cec0"/><rect x="64" y="64" width="32" height="32" fill="#d8cec0"/><rect x="128" y="64" width="32" height="32" fill="#d8cec0"/>
+                    <rect x="32" y="96" width="32" height="32" fill="#d8cec0"/><rect x="96" y="96" width="32" height="32" fill="#d8cec0"/><rect x="160" y="96" width="32" height="32" fill="#d8cec0"/>
+                    <rect x="0" y="128" width="32" height="32" fill="#d8cec0"/><rect x="64" y="128" width="32" height="32" fill="#b54024" opacity="0.22"/><rect x="128" y="128" width="32" height="32" fill="#d8cec0"/>
+                    <rect x="32" y="160" width="32" height="32" fill="#d8cec0"/><rect x="96" y="160" width="32" height="32" fill="#d8cec0"/><rect x="160" y="160" width="32" height="32" fill="#d8cec0"/>
+                    <circle cx="80" cy="144" r="6.5" fill="#b54024"/>
+                    <path d="M80 137 L80 80 L112 80" stroke="#b54024" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                    <circle cx="112" cy="80" r="8.5" fill="#1f1b16"/>
+                  </g>
+                  <text x="18" y="24" fill="#564e44" font-family="IBM Plex Mono, monospace" font-size="11">depth = 3 · alpha-beta</text>
+                  <text x="18" y="254" fill="#635b50" font-family="IBM Plex Mono, monospace" font-size="11">FIDE rules: castling, en passant, promotion</text>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="spotlight-meta">
+                <span>Arsip 06 · Game AI</span>
+                <span>JavaScript ES6 · Negamax</span>
+              </div>
+              <h3>Mesin Catur AI (Negamax Engine)</h3>
+              <p>Menggunakan pencarian pohon keputusan Negamax dengan pemangkasan Alpha-Beta 3 tingkat kesulitan, evaluasi posisi petak bidak, serta dukungan mode 2 pemain lokal.</p>
+              <div class="spotlight-actions">
+                <a href="apps/catur/index.html" class="btn-primary">Mainkan Catur</a>
+                <button type="button" class="btn-card-ghost" data-code-id="06">Ringkasan kode</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="spotlight-card">
+            <div>
+              <div class="spotlight-visual" aria-hidden="true">
+                <svg viewBox="0 0 420 236" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="420" height="236" fill="#efe9df"/>
+                  <g transform="translate(135, 18)">
+                    <rect width="150" height="200" fill="#1f1b16" rx="4"/>
+                    <path d="M30 0v200M60 0v200M90 0v200M120 0v200M0 40h150M0 80h150M0 120h150M0 160h150" stroke="#373129" stroke-width="1"/>
+                    <rect x="61" y="41" width="28" height="28" fill="#b54024"/>
+                    <rect x="31" y="71" width="28" height="28" fill="#b54024"/>
+                    <rect x="61" y="71" width="28" height="28" fill="#b54024"/>
+                    <rect x="91" y="71" width="28" height="28" fill="#b54024"/>
+                    <rect x="61" y="141" width="28" height="28" fill="none" stroke="#b54024" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <rect x="31" y="171" width="28" height="28" fill="none" stroke="#b54024" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <rect x="61" y="171" width="28" height="28" fill="none" stroke="#b54024" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <rect x="91" y="171" width="28" height="28" fill="none" stroke="#b54024" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <rect x="1" y="171" width="28" height="28" fill="#8c6d46"/>
+                    <rect x="121" y="171" width="28" height="28" fill="#4f6d63"/>
+                  </g>
+                  <text x="18" y="34" fill="#564e44" font-family="IBM Plex Mono, monospace" font-size="11">10 x 20 grid</text>
+                  <text x="18" y="218" fill="#635b50" font-family="IBM Plex Mono, monospace" font-size="11">7-Bag · Wall-Kick</text>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="spotlight-meta">
+                <span>Arsip 10 · Canvas Game</span>
+                <span>HTML5 Canvas · 1.069 baris</span>
+              </div>
+              <h3>Tetris Klasik (7-Bag Engine)</h3>
+              <p>Randomizer 7-Bag Fisher-Yates, Ghost Piece, rotasi Wall-Kick, animasi hapus baris, sistem level otomatis, dan kontrol layar sentuh hold-to-repeat.</p>
+              <div class="spotlight-actions">
+                <a href="apps/tetris/index.html" class="btn-primary">Mainkan Tetris</a>
+                <button type="button" class="btn-card-ghost" data-code-id="10">Ringkasan kode</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Full Catalog of All 11 Assignments -->
+    <section id="katalog" class="section-band">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <span class="section-index">Bagian 02 · Katalog lengkap</span>
+            <h2 class="section-title">Seluruh 11 tugas praktikum yang dapat dibuka langsung</h2>
+            <p class="section-desc" id="filter-status" aria-live="polite">Menampilkan 11 dari 11 tugas praktikum.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter kategori tugas">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua (11)</button>
+            <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Game &amp; AI (6)</button>
+            <button type="button" class="filter-btn" data-filter="multimedia" aria-pressed="false">Multimedia &amp; Audio (2)</button>
+            <button type="button" class="filter-btn" data-filter="server" aria-pressed="false">Jaringan &amp; Database (3)</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="work-card" data-category="server">
+            <div>
+              <div class="work-top">
+                <span class="work-num">01</span>
+                <span class="work-mode">IndexedDB Demo + PHP PDO</span>
+              </div>
+              <h3>Manajemen Aset Multimedia</h3>
+              <p class="work-desc">Upload aset gambar dan audio dengan validasi ekstensi, batas ukuran 5 MB, penamaan unik, dan tabel indeks. Tersedia tab kode asli PHP PDO.</p>
+              <div class="work-stack">PHP PDO · MySQL · Validasi MIME · IndexedDB</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/asset-manager/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="01">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="server">
+            <div>
+              <div class="work-top">
+                <span class="work-num">02</span>
+                <span class="work-mode">Serverless API + PHP</span>
+              </div>
+              <h3>Network Latency &amp; Server Scanner</h3>
+              <p class="work-desc">Mengukur latensi koneksi TCP port 80/443, resolusi IP DNS, dan pembacaan header HTTP server secara langsung lewat endpoint Serverless.</p>
+              <div class="work-stack">TCP Socket · DNS Lookup · HTTP HEAD · PHP fsockopen</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/network-scanner/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="02">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">03</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>Random AI Interactive Quiz</h3>
+              <p class="work-desc">Kuis 10 pertanyaan acak dari Open Trivia DB API dengan pengacakan opsi otomatis dan bank soal lokal sebagai cadangan saat offline.</p>
+              <div class="work-stack">Fetch API · OpenTDB REST · DOM State</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/quiz/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="03">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">04</span>
+                <span class="work-mode">Client AI + PHP Source</span>
+              </div>
+              <h3>Vision AI Multi-Target Game</h3>
+              <p class="work-desc">Permainan tebak objek foto berbasis klasifikasi MobileNet (TensorFlow.js) di browser dengan pengacakan misi dan perhitungan skor berhasil.</p>
+              <div class="work-stack">TensorFlow.js · MobileNet · sessionStorage</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/vision-ai/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="04">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="multimedia">
+            <div>
+              <div class="work-top">
+                <span class="work-num">05</span>
+                <span class="work-mode">Serverless TTS + PHP</span>
+              </div>
+              <h3>AI Voice Flashcard &amp; TTS Generator</h3>
+              <p class="work-desc">Sintesis teks bahasa Indonesia menjadi audio MP3 Base64 Data URI beserta 4 preset kartu belajar dan cadangan Web Speech API browser.</p>
+              <div class="work-stack">Google TTS Proxy · Base64 MP3 · Web Speech API</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/tts-voice/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="05">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">06</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>Game Catur AI (Negamax Engine)</h3>
+              <p class="work-desc">Papan catur interaktif melawan komputer 3 tingkat kedalaman Negamax Alpha-Beta atau 2 pemain lokal dengan dukungan penuh aturan FIDE.</p>
+              <div class="work-stack">Negamax · Alpha-Beta Pruning · Move Ordering</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/catur/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="06">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="multimedia">
+            <div>
+              <div class="work-top">
+                <span class="work-num">07</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>WebAmp Audio Player &amp; 10-Band EQ</h3>
+              <p class="work-desc">Pemutar musik lokal bergaya Winamp dengan 10-band parametric equalizer BiquadFilterNode, spektrum frekuensi FFT Canvas 2D, dan playlist drag-and-drop.</p>
+              <div class="work-stack">Web Audio API · BiquadFilter · AnalyserNode FFT</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/webamp/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="07">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">08</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>Snake Neon Arcade</h3>
+              <p class="work-desc">Game Snake berbasis HTML5 Canvas 2D dengan efek suara synthesizer Web Audio API prosedural tanpa file audio eksternal dan D-pad sentuh.</p>
+              <div class="work-stack">Canvas 2D · Oscillator Synth · Particle Physics</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/snake/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="08">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">09</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>Teka-Teki Silang 25x25 Generator</h3>
+              <p class="work-desc">Penyusun papan TTS otomatis 25x25 dari kamus kosakata Indonesia dengan fitur pemeriksaan huruf salah, bantuan 1 huruf, dan navigasi panah.</p>
+              <div class="work-stack">Heuristic Grid Placement · CSS Grid · Keyboard Nav</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/tts-crossword/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="09">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="game">
+            <div>
+              <div class="work-top">
+                <span class="work-num">10</span>
+                <span class="work-mode">Static HTML/JS</span>
+              </div>
+              <h3>Tetris Klasik Web Game</h3>
+              <p class="work-desc">Permainan menyusun Tetromino dengan randomizer 7-Bag, bayangan jatuh Ghost Piece, rotasi Wall-Kick, dan kontrol keyboard serta sentuh.</p>
+              <div class="work-stack">Canvas 2D · 7-Bag Fisher-Yates · Wall-Kick</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/tetris/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="10">Kode</button>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="server">
+            <div>
+              <div class="work-top">
+                <span class="work-num">11</span>
+                <span class="work-mode">IndexedDB Demo + 8 File PHP</span>
+              </div>
+              <h3>CRUD Database &amp; Upload Multimedia</h3>
+              <p class="work-desc">Siklus lengkap tambah, daftar dengan preview gambar/video/audio, edit atau ganti file, dan hapus data. Tersedia kode asli 8 file PHP MySQLi.</p>
+              <div class="work-stack">PHP MySQLi · SQL multimedia_db · HTML5 Media</div>
+            </div>
+            <div class="work-actions">
+              <a href="apps/multimedia-crud/index.html" class="btn-card-primary">Buka aplikasi</a>
+              <button type="button" class="btn-card-ghost" data-code-id="11">Kode</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: UI Design Exhibition (Full-Width) -->
+    <section id="desain-ui" class="section-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">Bagian 03 · Karya desain antarmuka (Arsip 12)</span>
+          <h2 class="section-title">UI Horizontal Timeline: Sejarah Komputer &amp; Kecerdasan Buatan</h2>
+          <p class="section-desc">Tugas rancangan antarmuka linimasa bergulir ke kanan terinspirasi dari ChronoFlo, dikerjakan dalam gaya editorial museum terang dengan 6 tonggak sejarah komputasi dari 1837 hingga 2024.</p>
+        </div>
+
+        <div class="exhibition-frame">
+          <button type="button" class="exhibition-image-btn" data-open-lightbox aria-label="Perbesar gambar desain UI Horizontal Timeline Sejarah Komputer dan Kecerdasan Buatan">
+            <img src="assets/img/ui-timeline-komputer-ai.png" alt="Desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan bergaya editorial museum terang dari tahun 1837 hingga 2024" width="1920" height="1080" loading="lazy">
+          </button>
+
+          <div class="exhibition-caption">
+            <p>Resolusi 3840 x 2160 PNG. Menampilkan header navigasi, jalur kronologi berkelok dari kiri ke kanan, 6 kartu arsip dengan ilustrasi vektor, dan scrubber era di bagian bawah.</p>
+            <div class="exhibition-controls">
+              <button type="button" class="btn-primary" data-open-lightbox>Perbesar gambar</button>
+              <a href="assets/img/ui-timeline-komputer-ai.png" download="UI_Timeline_Sejarah_Komputer_AI.png" class="btn-secondary">Unduh PNG 4K</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Course Conclusion & Code Analysis -->
+    <section id="kesimpulan" class="section-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">Bagian 04 · Kesimpulan seluruh materi dan kode</span>
+          <h2 class="section-title">Sintesis pembelajaran Jaringan Cerdas Multimedia</h2>
+          <p class="section-desc">Rekapitulasi teknis dari seluruh pertemuan praktikum yang diampu oleh Nur Rahmansyah S.Kom., M.Kom, mencakup sisi server PHP/MySQL, diagnostik jaringan, audio digital, hingga komputasi klien berbasis JavaScript.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Modul Praktikum</th>
+                <th>Konsep &amp; Pola Kode Utama</th>
+                <th>Lingkungan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-no">01</td>
+                <td>Manajemen Aset Multimedia</td>
+                <td class="col-code">Validasi ekstensi, batas 5 MB, uniqid(), PDO Prepared Statement</td>
+                <td>PHP + MySQL</td>
+              </tr>
+              <tr>
+                <td class="col-no">02</td>
+                <td>Network &amp; Server Scanner</td>
+                <td class="col-code">gethostbyname(), fsockopen() TCP RTT ms, cURL HEAD header regex</td>
+                <td>PHP Socket / Node API</td>
+              </tr>
+              <tr>
+                <td class="col-no">03</td>
+                <td>Random AI Interactive Quiz</td>
+                <td class="col-code">async/await Fetch API (OpenTDB), HTML entity decode, state skor</td>
+                <td>Client HTML/JS</td>
+              </tr>
+              <tr>
+                <td class="col-no">04</td>
+                <td>Vision AI Multi-Target</td>
+                <td class="col-code">TensorFlow.js MobileNet classify(), PHP $_SESSION / sessionStorage</td>
+                <td>Client AI + State</td>
+              </tr>
+              <tr>
+                <td class="col-no">05</td>
+                <td>AI Voice Flashcard &amp; TTS</td>
+                <td class="col-code">PHP cURL binary stream, base64_encode() Data URI audio/mp3</td>
+                <td>Server Proxy + Audio</td>
+              </tr>
+              <tr>
+                <td class="col-no">06</td>
+                <td>Game Catur AI</td>
+                <td class="col-code">Negamax, Alpha-Beta Pruning, evaluasi papan, aturan legal FIDE</td>
+                <td>Client HTML/JS</td>
+              </tr>
+              <tr>
+                <td class="col-no">07</td>
+                <td>WebAmp Audio Equalizer</td>
+                <td class="col-code">AudioContext, 10x BiquadFilterNode, AnalyserNode FFT Canvas</td>
+                <td>Web Audio API</td>
+              </tr>
+              <tr>
+                <td class="col-no">08</td>
+                <td>Snake Neon Arcade</td>
+                <td class="col-code">Canvas 2D loop, OscillatorNode synth ADSR, partikel, LocalStorage</td>
+                <td>Client Canvas + Audio</td>
+              </tr>
+              <tr>
+                <td class="col-no">09</td>
+                <td>Teka-Teki Silang 25x25</td>
+                <td class="col-code">Heuristik persilangan kata 25 iterasi, matriks 2D, kontrol fokus</td>
+                <td>Client HTML/JS</td>
+              </tr>
+              <tr>
+                <td class="col-no">10</td>
+                <td>Tetris Klasik &amp; UI Timeline</td>
+                <td class="col-code">7-Bag Fisher-Yates, rotasi matriks + Wall-Kick, desain linimasa horizontal</td>
+                <td>Canvas + Desain UI</td>
+              </tr>
+              <tr>
+                <td class="col-no">11</td>
+                <td>CRUD Database Multimedia</td>
+                <td class="col-code">MySQLi CRUD 8 file, move_uploaded_file(), unlink() file fisik</td>
+                <td>PHP + MySQLi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pillars-box">
+          <div class="pillar-tabs" role="tablist" aria-label="Pilar analisis kode perkuliahan">
+            <button type="button" class="pillar-tab active" role="tab" aria-selected="true" data-pillar="pillar-1">1. Client AI &amp; Web API</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="pillar-2">2. Algoritma Game &amp; Canvas</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="pillar-3">3. Jaringan &amp; Audio Digital</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="pillar-4">4. Server File &amp; Database</button>
+          </div>
+
+          <div id="pillar-1" class="pillar-panel" role="tabpanel">
+            <div class="pillar-grid">
+              <div>
+                <h3>Komputasi cerdas langsung di browser</h3>
+                <p>Praktikum Vision AI (Tugas 04) dan Random Quiz (Tugas 03) membuktikan bahwa beban inferensi dan konsumsi data dapat dipindahkan ke sisi klien. TensorFlow.js menjalankan model MobileNet memakai akselerasi WebGL tanpa mengirim foto mentah ke server, sehingga hemat bandwidth dan responsif.</p>
+                <p>Pola serupa dipakai saat mem-porting state misi ke <code>sessionStorage</code> dan menyiapkan fallback lokal untuk Fetch API agar aplikasi tetap tangguh saat jaringan tidak stabil.</p>
+              </div>
+              <pre class="code-block"><code>// Inferensi citra lokal tanpa upload biner ke server
+const model = await mobilenet.load();
+const predictions = await model.classify(previewElement);
+const top = predictions[0];
+const confidence = Math.round(top.probability * 100);</code></pre>
+            </div>
+          </div>
+
+          <div id="pillar-2" class="pillar-panel hidden" role="tabpanel">
+            <div class="pillar-grid">
+              <div>
+                <h3>Struktur data matriks dan pencarian keputusan</h3>
+                <p>Empat modul game (Catur, Snake, TTS 25x25, dan Tetris) memperlihatkan variasi algoritma murni JavaScript tanpa framework. Catur memanfaatkan Negamax dan Alpha-Beta Pruning untuk memangkas cabang evaluasi yang tidak relevan, sedangkan TTS 25x25 memilih susunan kata terbanyak lewat iterasi heuristik.</p>
+                <p>Pada Snake dan Tetris, pemisahan antara state grid 2D, fungsi validasi tabrakan (<code>isValidMove</code>), dan loop render <code>requestAnimationFrame</code> berbasis <code>deltaTime</code> menjaga kecepatan permainan konsisten di berbagai perangkat.</p>
+              </div>
+              <pre class="code-block"><code>// Game loop berbasis deltaTime (Tetris Klasik)
+function update(time = 0) {
+  const deltaTime = time - lastTime;
+  lastTime = time;
+  dropCounter += deltaTime;
+  if (dropCounter > dropInterval) {
+    stepDownOrLock();
+    dropCounter = 0;
+  }
+  draw();
+  animationFrameId = requestAnimationFrame(update);
+}</code></pre>
+            </div>
+          </div>
+
+          <div id="pillar-3" class="pillar-panel hidden" role="tabpanel">
+            <div class="pillar-grid">
+              <div>
+                <h3>Diagnostik soket, streaming biner, dan DSP audio</h3>
+                <p>Pada Network Scanner (Tugas 02), pengukuran latensi dilakukan pada lapisan TCP menggunakan <code>fsockopen</code> (atau soket TCP Node.js pada Serverless), bukan sekadar waktu muat halaman, lalu dikombinasikan dengan pembacaan header HTTP HEAD.</p>
+                <p>Untuk media audio, TTS (Tugas 05) memproses biner MP3 langsung menjadi Base64 Data URI tanpa file sementara, sementara WebAmp (Tugas 07) dan Snake (Tugas 08) memanfaatkan graf node Web Audio API (<code>BiquadFilterNode</code>, <code>AnalyserNode</code>, dan <code>OscillatorNode</code>) untuk pemrosesan sinyal real-time.</p>
+              </div>
+              <pre class="code-block"><code>// Rantai DSP Web Audio API (WebAmp)
+sourceNode.connect(eqBands[0]);
+for (let i = 0; i &lt; eqBands.length - 1; i++) {
+  eqBands[i].connect(eqBands[i + 1]);
+}
+eqBands[eqBands.length - 1].connect(analyserNode);
+analyserNode.connect(audioCtx.destination);</code></pre>
+            </div>
+          </div>
+
+          <div id="pillar-4" class="pillar-panel hidden" role="tabpanel">
+            <div class="pillar-grid">
+              <div>
+                <h3>Sinkronisasi file fisik dan tabel relasional MySQL</h3>
+                <p>Tugas 01 (PDO) dan Tugas 11 (MySQLi CRUD) menekankan prinsip penting penyimpanan multimedia: file biner disimpan di direktori server (<code>uploads/</code>) dengan nama berawalan timestamp atau <code>uniqid()</code>, sedangkan database menyimpan metadata dan path relatifnya agar kueri tetap ringan.</p>
+                <p>Pada operasi Update dan Delete, penghapusan record SQL harus selalu disertai <code>unlink($oldFile)</code> agar tidak meninggalkan file yatim (orphan files) yang memenuhi ruang penyimpanan server.</p>
+              </div>
+              <pre class="code-block"><code>// Sinkronisasi hapus file fisik dan baris database (Tugas 11)
+$data = $conn->query("SELECT * FROM multimedia WHERE id=$id")->fetch_assoc();
+if ($data['file_path'] && file_exists($data['file_path'])) {
+    unlink($data['file_path']);
+}
+$conn->query("DELETE FROM multimedia WHERE id=$id");</code></pre>
+            </div>
+          </div>
+
+          <div class="reflection-prose">
+            <h3>Kesimpulan akhir perkuliahan</h3>
+            <p>
+              Rangkaian 11 praktikum dan 1 perancangan UI pada mata kuliah Jaringan Cerdas Multimedia membentuk satu alur utuh tentang bagaimana aplikasi multimedia modern dibangun dan didistribusikan lewat web. Di tahap awal, praktikum berfokus pada fondasi server dan jaringan: mengunggah file dengan validasi ukuran serta tipe MIME, menjaga konsistensi antara direktori penyimpanan fisik dan tabel MySQL, mengukur latensi soket TCP, hingga mengalirkan biner suara melalui HTTP cURL.
+            </p>
+            <p>
+              Pada paruh berikutnya, fokus bergeser ke kemampuan peramban modern sebagai mesin komputasi mandiri. Tanpa framework berat, HTML5 Canvas 2D, Web Audio API, dan TensorFlow.js mampu menjalankan klasifikasi gambar, pengolahan equalizer 10-band, sintesis suara prosedural, serta algoritma permainan seperti Negamax Alpha-Beta, heuristik teka-teki silang, dan sistem 7-Bag Tetris. Mengemas seluruh karya ini ke dalam satu portofolio statis plus Serverless Function di Vercel menunjukkan bagaimana keterbatasan arsitektur hosting dapat diatasi secara terukur sambil tetap menjaga keterbacaan antarmuka yang nyaman di mata.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-name">Muhammad Adhitya Ramadhan</div>
+        <p class="footer-meta">NIM 2390343073 · Teknologi Rekayasa Multimedia · Politeknik Negeri Media Kreatif</p>
+        <p class="footer-meta">UAS Jaringan Cerdas Multimedia · Dosen pengampu: Nur Rahmansyah S.Kom., M.Kom · Semester Ganjil 2026/2027</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/4ditRama" target="_blank" rel="noopener noreferrer">GitHub 4ditRama</a>
+        <a href="#katalog">Katalog tugas</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#top">Ke atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Code Summary Modal -->
+  <div id="code-modal" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="code-modal-title" aria-hidden="true">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="code-modal-title" class="dialog-title">Ringkasan kode</h3>
+        <button type="button" id="code-modal-close" class="dialog-close" aria-label="Tutup dialog ringkasan kode">Tutup (Esc)</button>
+      </div>
+      <p id="code-modal-summary" style="font-size: 14.5px; color: var(--ink-secondary); margin-bottom: 16px;"></p>
+      <pre class="code-block"><code id="code-modal-pre"></code></pre>
+    </div>
+  </div>
+
+  <!-- UI Exhibition Lightbox -->
+  <div id="lightbox-modal" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="dialog-card wide">
+      <div class="dialog-head">
+        <h3 id="lightbox-title" class="dialog-title">UI Horizontal Timeline: Sejarah Komputer &amp; Kecerdasan Buatan (4K)</h3>
+        <button type="button" id="lightbox-close" class="dialog-close" aria-label="Tutup tampilan layar penuh">Tutup (Esc)</button>
+      </div>
+      <img src="assets/img/ui-timeline-komputer-ai.png" alt="Tampilan resolusi penuh desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan" class="lightbox-img" width="1920" height="1080">
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

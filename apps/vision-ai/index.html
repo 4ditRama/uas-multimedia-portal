@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision AI Multi-Target Game | Portofolio Multimedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --ink: #1f1b16;
+      --ink-2: #564e44;
+      --muted: #635b50;
+      --border: rgba(31, 27, 22, 0.14);
+      --border-strong: #857b6e;
+      --accent: #b54024;
+      --accent-hover: #96341c;
+      --ok: #166534;
+      --ok-bg: #e7f4ec;
+      --err: #b91c1c;
+      --err-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Instrument Sans", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; min-height: 100dvh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back-link { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    .back-link:hover { background: var(--raised); }
+    .meta-tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+    h1 { font-family: "Newsreader", Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 500; line-height: 1.18; margin-bottom: 8px; }
+    .lead { color: var(--ink-2); font-size: 15px; margin-bottom: 24px; max-width: 60ch; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 1px solid var(--border-strong); color: var(--ink-2); padding: 8px 14px; min-height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .hidden { display: none; }
+    .mission-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .mission-kicker { font-size: 12px; color: var(--muted); font-family: "IBM Plex Mono", monospace; margin-bottom: 4px; }
+    .mission-target { font-family: "Newsreader", Georgia, serif; font-size: 28px; font-weight: 500; color: var(--accent); }
+    .mission-key { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+    .streak-box { text-align: right; }
+    .streak-num { font-family: "IBM Plex Mono", monospace; font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .secondary-btn { background: var(--card); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 14px; min-height: 44px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 8px; }
+    .secondary-btn:hover { background: var(--raised); }
+    .model-status { font-size: 13px; color: var(--ink-2); background: var(--raised); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+    label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    input[type="file"] { width: 100%; padding: 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; margin-bottom: 14px; cursor: pointer; }
+    #preview { display: none; max-width: 100%; max-height: 280px; width: auto; height: auto; border-radius: 10px; border: 1px solid var(--border); margin: 0 auto 14px; object-fit: contain; }
+    .primary-btn { width: 100%; background: var(--accent); color: #ffffff; border: 0; border-radius: 8px; padding: 12px 18px; min-height: 46px; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+    .primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .result-card { margin-top: 16px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; }
+    .result-card.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .result-card.err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .pred-list { margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-2); }
+    pre { background: #1f1b16; color: #f7f4ee; padding: 16px; border-radius: 10px; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.6; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Kembali ke Portofolio</a>
+    <span class="meta-tag">Tugas 04 · TensorFlow.js MobileNet &amp; State Management</span>
+  </header>
+
+  <main>
+    <h1>Vision AI Multi-Target Game</h1>
+    <p class="lead">Klasifikasi gambar objek secara langsung di sisi browser menggunakan model MobileNet (TensorFlow.js). State misi yang semula memakai PHP Session diporting ke <code>sessionStorage</code> agar berjalan statis di Vercel.</p>
+
+    <div class="tabs" role="tablist" aria-label="Mode tampilan">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="live">Mainkan Game</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="source">Kode Asli PHP Session</button>
+    </div>
+
+    <section id="tab-live" class="panel" role="tabpanel">
+      <div class="mission-box">
+        <div>
+          <div class="mission-kicker">Misi objek saat ini</div>
+          <div class="mission-target" id="target-label">Kucing</div>
+          <div class="mission-key">Keyword MobileNet: <code id="target-key">cat</code></div>
+        </div>
+        <div class="streak-box">
+          <div class="mission-kicker">Skor berhasil</div>
+          <div class="streak-num" id="score-num">0</div>
+          <button type="button" id="reset-btn" class="secondary-btn">Ganti misi acak</button>
+        </div>
+      </div>
+
+      <div id="model-status" class="model-status" role="status" aria-live="polite">
+        Memuat model AI MobileNet (TensorFlow.js)...
+      </div>
+
+      <form id="vision-form">
+        <label for="image-input">Unggah foto objek yang sesuai misi</label>
+        <input type="file" id="image-input" accept="image/*" required>
+        <img id="preview" alt="Pratinjau foto objek yang diunggah" width="400" height="280">
+        <button type="submit" id="check-btn" class="primary-btn" disabled>Periksa kecocokan dengan AI</button>
+      </form>
+
+      <div id="result-card" class="result-card hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-source" class="panel hidden" role="tabpanel">
+      <p style="font-size: 14px; color: var(--ink-2); margin-bottom: 14px;">Cuplikan inti dari file praktikum asli <code>multimedia_5_vision/index.php</code> (validasi label prediksi TensorFlow.js di backend PHP Session):</p>
+<pre><code>&lt;?php
+session_start();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &amp;&amp; isset($_POST['ai_label'])) {
+    $detected_label = strtolower(trim($_POST['ai_label']));
+    $target_key = $_SESSION['target_key'];
+    $first_word = explode(' ', $target_key)[0];
+
+    if (strpos($detected_label, $target_key) !== false || strpos($detected_label, $first_word) !== false) {
+        $sstatus = "success";
+        $random_key = array_rand($daftar_target);
+        $_SESSION['target_key'] = $random_key;
+        $_SESSION['target_label'] = $daftar_target[$random_key];
+    }
+}
+?&gt;</code></pre>
+    </section>
+  </main>
+
+  <script>
+    const TARGETS = [
+      { key: "cat", label: "Kucing" },
+      { key: "dog", label: "Anjing" },
+      { key: "banana", label: "Pisang" },
+      { key: "sports car", label: "Mobil Balap / Mobil" },
+      { key: "coffee mug", label: "Cangkir Kopi" },
+      { key: "laptop", label: "Laptop / Komputer" },
+      { key: "acoustic guitar", label: "Gitar" },
+      { key: "cellular telephone", label: "Handphone / HP" },
+      { key: "water bottle", label: "Botol Minum" }
+    ];
+
+    const tabs = document.querySelectorAll(".tab-btn");
+    const tabLive = document.getElementById("tab-live");
+    const tabSource = document.getElementById("tab-source");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        const isLive = btn.dataset.tab === "live";
+        tabLive.classList.toggle("hidden", !isLive);
+        tabSource.classList.toggle("hidden", isLive);
+      });
+    });
+
+    const targetLabelEl = document.getElementById("target-label");
+    const targetKeyEl = document.getElementById("target-key");
+    const scoreNumEl = document.getElementById("score-num");
+    const modelStatusEl = document.getElementById("model-status");
+    const imageInput = document.getElementById("image-input");
+    const preview = document.getElementById("preview");
+    const checkBtn = document.getElementById("check-btn");
+    const resultCard = document.getElementById("result-card");
+
+    let model = null;
+    let lastPredictions = [];
+    let currentTarget = null;
+    let score = Number(sessionStorage.getItem("vision_score") || "0");
+
+    function pickRandomTarget(excludeKey) {
+      const pool = TARGETS.filter((t) => t.key !== excludeKey);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      currentTarget = chosen;
+      sessionStorage.setItem("vision_target_key", chosen.key);
+      targetLabelEl.textContent = chosen.label;
+      targetKeyEl.textContent = chosen.key;
+    }
+
+    function initState() {
+      scoreNumEl.textContent = score;
+      const savedKey = sessionStorage.getItem("vision_target_key");
+      const found = TARGETS.find((t) => t.key === savedKey);
+      if (found) {
+        currentTarget = found;
+        targetLabelEl.textContent = found.label;
+        targetKeyEl.textContent = found.key;
+      } else {
+        pickRandomTarget();
+      }
+    }
+
+    window.addEventListener("load", async () => {
+      initState();
+      try {
+        if (typeof mobilenet === "undefined") throw new Error("CDN TensorFlow.js tidak terjangkau.");
+        model = await mobilenet.load();
+        modelStatusEl.textContent = "Model MobileNet siap. Unggah foto untuk memulai klasifikasi.";
+      } catch (err) {
+        modelStatusEl.textContent = "Gagal memuat model MobileNet: " + err.message + " Periksa koneksi internet Anda.";
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      pickRandomTarget(currentTarget && currentTarget.key);
+      resultCard.classList.add("hidden");
+    });
+
+    imageInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      resultCard.classList.add("hidden");
+      checkBtn.disabled = true;
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+
+      if (!model) {
+        modelStatusEl.textContent = "Model AI masih dimuat. Tunggu beberapa detik lalu pilih gambar kembali.";
+        return;
+      }
+
+      modelStatusEl.textContent = "AI sedang membaca fitur visual gambar...";
+      preview.onload = async () => {
+        try {
+          lastPredictions = await model.classify(preview);
+          modelStatusEl.textContent = "Analisis selesai. Klik tombol di bawah untuk memvalidasi misi.";
+          checkBtn.disabled = false;
+        } catch {
+          modelStatusEl.textContent = "Gagal mengklasifikasikan gambar. Coba format JPG atau PNG.";
+        }
+      };
+    });
+
+    document.getElementById("vision-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!lastPredictions.length) return;
+
+      const top = lastPredictions[0];
+      const detected = top.className.toLowerCase();
+      const confidence = Math.round(top.probability * 100);
+      const firstWord = currentTarget.key.split(" ")[0];
+      const matched = lastPredictions.some((p) => {
+        const lbl = p.className.toLowerCase();
+        return lbl.includes(currentTarget.key) || lbl.includes(firstWord);
+      });
+
+      const listHtml = lastPredictions
+        .map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`)
+        .join(" · ");
+
+      resultCard.classList.remove("hidden", "ok", "err");
+      if (matched) {
+        score++;
+        sessionStorage.setItem("vision_score", String(score));
+        scoreNumEl.textContent = score;
+        resultCard.classList.add("ok");
+        resultCard.innerHTML = `<strong>Cocok.</strong> AI mendeteksi "${top.className}" dengan keyakinan ${confidence}%. Misi baru telah diacak.<div class="pred-list">Top prediksi: ${listHtml}</div>`;
+        pickRandomTarget(currentTarget.key);
+      } else {
+        resultCard.classList.add("err");
+        resultCard.innerHTML = `<strong>Belum cocok.</strong> Terdeteksi sebagai "${top.className}" (${confidence}%), sedangkan misi saat ini adalah ${currentTarget.label}.<div class="pred-list">Top prediksi: ${listHtml}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
