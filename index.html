@@ -390,25 +390,32 @@
       </div>
     </section>
 
-    <!-- Section 4: UI Design Exhibition (Full-Width) -->
+    <!-- Section 4: UI Design Exhibition (3-Screen Switcher) -->
     <section id="desain-ui" class="section-band">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index">Bagian 03 · Karya desain antarmuka (Arsip 12)</span>
-          <h2 class="section-title">UI Horizontal Timeline: Sejarah Komputer &amp; Kecerdasan Buatan</h2>
-          <p class="section-desc">Tugas rancangan antarmuka linimasa bergulir ke kanan terinspirasi dari ChronoFlo, dikerjakan dalam gaya editorial museum terang dengan 6 tonggak sejarah komputasi dari 1837 hingga 2024.</p>
+        <div class="section-header split">
+          <div>
+            <span class="section-index">Bagian 03 · Karya desain antarmuka (3 Layar 4K)</span>
+            <h2 class="section-title">UI Horizontal Timeline: Sejarah Komputer &amp; Kecerdasan Buatan</h2>
+            <p class="section-desc">Seri 3 halaman rancangan antarmuka web pameran Kronologi bergaya editorial museum terang: halaman utama timeline berkelok ke kanan, galeri filter era, dan halaman baca detail arsip.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Pilih layar desain UI">
+            <button type="button" class="filter-btn ui-screen-tab active" role="tab" aria-selected="true" data-ui-screen="timeline">1. Timeline Horizontal</button>
+            <button type="button" class="filter-btn ui-screen-tab" role="tab" aria-selected="false" data-ui-screen="galeri">2. Galeri &amp; Filter Era</button>
+            <button type="button" class="filter-btn ui-screen-tab" role="tab" aria-selected="false" data-ui-screen="detail">3. Detail Arsip</button>
+          </div>
         </div>
 
         <div class="exhibition-frame">
-          <button type="button" class="exhibition-image-btn" data-open-lightbox aria-label="Perbesar gambar desain UI Horizontal Timeline Sejarah Komputer dan Kecerdasan Buatan">
-            <img src="assets/img/ui-timeline-komputer-ai.png" alt="Desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan bergaya editorial museum terang dari tahun 1837 hingga 2024" width="1920" height="1080" loading="lazy">
+          <button type="button" class="exhibition-image-btn" data-open-lightbox aria-label="Perbesar gambar desain UI yang sedang dipilih">
+            <img id="exhibition-img" src="assets/img/ui-timeline-komputer-ai.png" alt="Desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan bergaya editorial museum terang dari tahun 1837 hingga 2024" width="1920" height="1080" loading="lazy">
           </button>
 
           <div class="exhibition-caption">
-            <p>Resolusi 3840 x 2160 PNG. Menampilkan header navigasi, jalur kronologi berkelok dari kiri ke kanan, 6 kartu arsip dengan ilustrasi vektor, dan scrubber era di bagian bawah.</p>
+            <p id="exhibition-caption-text">Layar 1 dari 3 (3840 x 2160 PNG). Halaman utama dengan jalur kronologi berkelok dari kiri ke kanan, 6 kartu arsip vektor, tombol geser kanan, dan scrubber era di bagian bawah.</p>
             <div class="exhibition-controls">
               <button type="button" class="btn-primary" data-open-lightbox>Perbesar gambar</button>
-              <a href="assets/img/ui-timeline-komputer-ai.png" download="UI_Timeline_Sejarah_Komputer_AI.png" class="btn-secondary">Unduh PNG 4K</a>
+              <a id="exhibition-download" href="assets/img/ui-timeline-komputer-ai.png" download="UI_Timeline_Sejarah_Komputer_AI.png" class="btn-secondary">Unduh PNG 4K</a>
             </div>
           </div>
         </div>
@@ -632,7 +639,7 @@ $conn->query("DELETE FROM multimedia WHERE id=$id");</code></pre>
         <h3 id="lightbox-title" class="dialog-title">UI Horizontal Timeline: Sejarah Komputer &amp; Kecerdasan Buatan (4K)</h3>
         <button type="button" id="lightbox-close" class="dialog-close" aria-label="Tutup tampilan layar penuh">Tutup (Esc)</button>
       </div>
-      <img src="assets/img/ui-timeline-komputer-ai.png" alt="Tampilan resolusi penuh desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan" class="lightbox-img" width="1920" height="1080">
+      <img id="lightbox-img" src="assets/img/ui-timeline-komputer-ai.png" alt="Tampilan resolusi penuh desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan" class="lightbox-img" width="1920" height="1080">
     </div>
   </div>
 

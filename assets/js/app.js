@@ -126,8 +126,68 @@ const codeModalPre = document.getElementById("code-modal-pre");
 const codeModalClose = document.getElementById("code-modal-close");
 
 const lightboxModal = document.getElementById("lightbox-modal");
+const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxImg = document.getElementById("lightbox-img");
 const lightboxClose = document.getElementById("lightbox-close");
 const openLightboxTriggers = document.querySelectorAll("[data-open-lightbox]");
+
+const UI_SCREENS = {
+  timeline: {
+    src: "assets/img/ui-timeline-komputer-ai.png",
+    download: "UI_Timeline_Sejarah_Komputer_AI.png",
+    title: "Layar 1 · UI Horizontal Timeline: Sejarah Komputer & Kecerdasan Buatan (4K)",
+    alt: "Desain UI Horizontal Timeline Sejarah Perkembangan Komputer dan Kecerdasan Buatan bergaya editorial museum terang dari tahun 1837 hingga 2024",
+    caption: "Layar 1 dari 3 (3840 x 2160 PNG). Halaman utama dengan jalur kronologi berkelok dari kiri ke kanan, 6 kartu arsip vektor, tombol geser kanan, dan scrubber era di bagian bawah."
+  },
+  galeri: {
+    src: "assets/img/ui-timeline-galeri.png",
+    download: "UI_Timeline_Halaman_Galeri_Era.png",
+    title: "Layar 2 · Halaman Galeri & Eksplorasi Era (4K)",
+    alt: "Desain UI halaman Galeri Arsip dan Eksplorasi Era menampilkan 8 kartu tonggak sejarah komputasi, filter era, pencarian, dan grafik distribusi koleksi",
+    caption: "Layar 2 dari 3 (3840 x 2160 PNG). Halaman Galeri dengan filter 4 era, kolom pencarian tokoh/penemuan, grid pameran 8 arsip lengkap (termasuk Mesin Turing 1936 dan IBM PC 1981), serta bar distribusi koleksi."
+  },
+  detail: {
+    src: "assets/img/ui-timeline-detail.png",
+    download: "UI_Timeline_Halaman_Detail_Arsip.png",
+    title: "Layar 3 · Halaman Detail Arsip: Deep Learning & AI Generatif (4K)",
+    alt: "Desain UI halaman Detail Arsip Deep Learning dan AI Generatif dengan diagram aliran Transformer, metadata kurasi, sub-linimasa mikro 2012 hingga 2024, dan navigasi antar arsip",
+    caption: "Layar 3 dari 3 (3840 x 2160 PNG). Halaman baca mendalam saat kartu arsip diklik, memuat diagram arsitektur Transformer, metadata kurasi, sub-linimasa mikro 2012 hingga 2024, dan navigasi arsip sebelumnya/berikutnya."
+  }
+};
+
+const exhibitionImg = document.getElementById("exhibition-img");
+const exhibitionCaption = document.getElementById("exhibition-caption-text");
+const exhibitionDownload = document.getElementById("exhibition-download");
+const uiScreenTabs = document.querySelectorAll(".ui-screen-tab");
+
+uiScreenTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const key = tab.dataset.uiScreen;
+    const item = UI_SCREENS[key];
+    if (!item) return;
+
+    uiScreenTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+
+    if (exhibitionImg) {
+      exhibitionImg.src = item.src;
+      exhibitionImg.alt = item.alt;
+    }
+    if (exhibitionCaption) exhibitionCaption.textContent = item.caption;
+    if (exhibitionDownload) {
+      exhibitionDownload.href = item.src;
+      exhibitionDownload.setAttribute("download", item.download);
+    }
+    if (lightboxImg) {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = item.title;
+  });
+});
 
 let lastFocusedTrigger = null;
 
